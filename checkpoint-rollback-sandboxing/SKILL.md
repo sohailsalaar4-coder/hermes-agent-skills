@@ -1,25 +1,25 @@
 ---
 name: checkpoint-rollback-sandboxing
-description: "Use when running risky commands. Snapshot and rollback."
-version: 1.0.0
+description: "Use when running risky code modifications. Automated snapshot and revert script."
+version: 2.0.0
 author: Hermes Agent
 license: MIT
 platforms: [windows, linux, macos]
 metadata:
   hermes:
-    tags: [agent, skill, automation, advanced]
+    tags: [rollback, safety, git, destructive, production]
 ---
 
-# Checkpoint and Rollback Sandboxing
+# Checkpoint and Rollback Sandboxing (Production Module)
 
 ## Overview
-Automatically snapshots local files and git worktrees before destructive commands with deterministic revert.
+Provides a production-grade automated sandbox wrapper (`scripts/sandbox_rollback.py`) that snapshots state (git or zip archive), executes arbitrary shell commands or code modifications, runs validation checks (pytest/syntax), and automatically rolls back on failure.
 
-## Procedure
-1. Initialize the capability pre-check.
-2. Execute primary action within safety bounds.
-3. Validate output and handle error recovery or rollback if necessary.
+## Quick Start
+```bash
+python scripts/sandbox_rollback.py --target . --command "pytest tests/"
+```
 
-## Pitfalls
-- Ensure strict context and token budget management.
-- Always verify validation assertions before committing state changes.
+## Included Components
+- `scripts/sandbox_rollback.py`: The atomic snapshot & rollback execution engine.
+- `references/implementation.md`: Architecture and error recovery specifications.
